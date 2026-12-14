@@ -23,16 +23,15 @@ Documentação de referência do projeto. Ano Rotário 2026/27. Objetivo: contro
 | Ausente com falta justificada (marcou "Sim" no campo Falta Justificada) | 1 ponto | Não |
 | Ausente sem justificativa | 0 ponto | Sim |
 
-O ranking é a soma de pontos no período. Sócios marcados com **(\*)** são "dispensados de frequência" pela regra estatutária do clube (**Idade + Tempo de Rotary ≥ 85 anos**) — mas pontuam pela mesma regra de todo mundo; a marcação é só informativa.
+O ranking é a soma de pontos no período. Sócios marcados com **(\*)** são "dispensados de frequência" pela regra estatutária do clube (**Idade + Tempo de Rotary ≥ 85 anos**) — ou seja, não são obrigados a comparecer. Isso **não** dá ponto automático: a marcação é só informativa e a pontuação deles segue exatamente a mesma tabela acima — só pontuam nas datas em que estão Presentes ou com Falta Justificada; Falta sem justificativa não pontua, mesmo sendo dispensado.
 
 ---
 
 ## 3. Como ler cada lista de frequência
 
-**Mudança de processo a partir de agosto/2026 (decisão do Jefferson, 18/09/2026):** cada reunião agora gera **duas versões** da lista de frequência:
+**Mudança de processo a partir de agosto/2026 (decisão do Jefferson, 18/09/2026):** cada reunião gera a lista "Checada" — a pessoa que coleta as assinaturas pinta com **marca-texto amarelo** o nome de quem esteve presente, exatamente para tirar a ambiguidade das assinaturas pequenas/grandes/sobrepostas. **Essa é a lista que o Claude usa para ler presença/falta.**
 
-- **Lista "Checada"** (ex.: `Lista de frequência 04-08 - Checada.pdf`) — a pessoa que coleta as assinaturas pinta com **marca-texto amarelo** o nome de quem esteve presente, exatamente para tirar a ambiguidade das assinaturas pequenas/grandes/sobrepostas. **Essa é a lista que o Claude usa para ler presença/falta.** Fica arquivada só internamente, em `conferencia-interna/lista-presenca-checada/` — **nunca é publicada no site nem sobe pro GitHub**.
-- **Lista pública** (ex.: `Lista de frequência 04-08.pdf`, sem marca-texto) — cópia limpa, é a que fica disponível no site em `documentos/lista-presenca/`.
+Entre agosto e 14/12/2026, o plano era publicar no site uma segunda versão "limpa" (sem marca-texto) dessa lista, gerada à parte. **Decisão revista em 14/12/2026 (Jefferson):** não existe mais versão limpa — a própria lista Checada, com o marca-texto amarelo, é a que sobe pro site e pro GitHub em `documentos/lista-presenca/`. Não se gera mais nenhuma cópia "pública" separada nem se guarda nada em `conferencia-interna/lista-presenca-checada/` — a Checada é, ao mesmo tempo, o documento de trabalho do Claude e o documento público.
 
 Processo obrigatório ao ler uma lista Checada nova:
 
@@ -114,16 +113,16 @@ A planilha mestre é o **arquivo único e cumulativo do ano** — não se cria u
 
 ## 7. Fluxo de atualização mensal
 
-1. Jefferson coloca na pasta de agosto/mês corrente: a ata oficial + **as duas versões** da lista de frequência (Checada com marca-texto, e a limpa/pública) de cada reunião do mês.
+1. Jefferson coloca na pasta do mês corrente: a ata oficial + a lista "Checada" (com marca-texto) de cada reunião do mês.
 2. Claude lê **uma data por vez**, a partir da lista Checada (ver seção 3 — marca-texto manda, "Falta Justificada: Sim" sempre sobrepõe o marca-texto), e reporta pro Jefferson conferir antes de passar pra próxima data.
 3. Jefferson corrige o que estiver errado. Só depois de **todas** as datas do mês confirmadas, Claude consolida.
 4. Claude atualiza:
    - `Rotary_Frequencia_Mestre.xlsx`: novas colunas de data na aba Frequência (`build_roster.py` recriado/reexecutado com os novos códigos, depois validado com `recalc.py` — zero erros de fórmula).
    - `index.html`: novas entradas no array `MEETINGS` (label + caminho do PDF de lista pública + ata) e novos códigos no array `MEMBERS`, um por sócio.
-   - Move os PDFs recebidos pro padrão flat `AAAA-MM-DD.pdf` em `documentos/lista-presenca/` (versão pública, sem marca-texto) e `documentos/ata-reuniao/`; a versão Checada de cada data vai pra `conferencia-interna/lista-presenca-checada/` e **nunca** é enviada ao GitHub.
+   - Move os PDFs recebidos pro padrão flat `AAAA-MM-DD.pdf` em `documentos/lista-presenca/` (a própria lista Checada, com marca-texto — ver seção 3) e `documentos/ata-reuniao/`.
    - `README.md`: registra a data de fechamento do mês na seção 8.
 5. Claude salva tudo na pasta local do Jefferson (`C:\CONTROLADORIA\Claude - Projetos\Rotary`) via ponte com o computador.
-6. Claude sobe as mudanças direto no GitHub, usando o navegador do Jefferson já autenticado (sem precisar de token nem senha) — envia os arquivos pela tela de upload do repositório e confirma o commit. **Nunca envia arquivos da pasta `conferencia-interna/`.**
+6. Claude sobe as mudanças direto no GitHub, usando o navegador do Jefferson já autenticado (sem precisar de token nem senha) — envia os arquivos pela tela de upload do repositório e confirma o commit. A pasta `conferencia-interna/lista-presenca-checada/` é um arquivo morto só de julho/agosto (de quando a Checada ainda não era publicada) — não sobe pro GitHub e não recebe mais arquivos novos a partir de setembro/2026.
 7. GitHub Pages faz o redeploy automático (leva 1-2 minutos). Claude confere o link ao vivo antes de avisar que terminou.
 
 ---
@@ -150,5 +149,6 @@ A planilha mestre é o **arquivo único e cumulativo do ano** — não se cria u
 - 14/12/2026: **Importação de setembro (01/09, 08/09, 15/09, 22/09, 29/09) fechada.** Pontos principais:
   - Mesmo processo de leitura por marca-texto da lista "Checada" (seção 3), fechada data por data com o Jefferson, numa conferência em formato de checklist vertical (uma etapa por categoria — Presentes, Faltas Justificadas, Faltas — confirmada antes de passar pra próxima).
   - Erros de leitura do Claude em marca-texto fraco/desbotado se repetiram: Jeidson Antônio Morais Marques (08/09) e Albertony Santos Assis (15/09) foram lidos inicialmente como falta e corrigidos para presente depois do Jefferson confirmar visualmente na lista física — ele teve que perguntar diretamente se o Claude estava vendo a pintura de verdade. Padrão registrado: em caso de dúvida sobre marca-texto fraco, a lista física do Jefferson é sempre a fonte da verdade, e o Claude deve sinalizar esses casos como incerto em vez de afirmar com confiança.
-  - **As atas e as listas públicas de setembro ainda não foram enviadas pelo Jefferson** — por decisão dele, a importação dos dados de frequência (planilha, ranking, % de presença) foi feita agora, mas o site mostra "Lista pendente" e "Ata pendente" nas 5 datas de setembro, na aba "Atas e Listas de Presença", até os documentos chegarem. Foi adicionado o fallback "Lista pendente" no site (antes só existia "Ata pendente") pra cobrir esse caso.
-  - Nenhum arquivo foi movido para `documentos/lista-presenca/` ou `documentos/ata-reuniao/` nesta rodada — isso fica para quando o Jefferson enviar os PDFs de setembro.
+  - **Mudança de política sobre a lista pública (decisão do Jefferson, mesmo dia):** a partir de setembro/2026, não existe mais versão "limpa" da lista de frequência — a própria lista Checada (com o marca-texto amarelo) é publicada em `documentos/lista-presenca/` e sobe pro GitHub normalmente. Antes de bater o martelo, o Claude gerou um protótipo removendo a pintura amarela por detecção de cor (mantendo nome/assinatura/checkbox) pra mostrar como ficaria a alternativa "limpa" — o Jefferson viu e decidiu manter o marca-texto mesmo. Ver seção 3.
+  - **As atas de setembro ainda não foram enviadas pelo Jefferson** — o site mostra "Ata pendente" nas 5 datas de setembro, na aba "Atas e Listas de Presença", até ele mandar. Foi adicionado o fallback "Lista pendente" no site pra cobrir esse tipo de caso no futuro (antes só existia "Ata pendente"), mas pra setembro já não é mais usado, já que a lista (Checada) já está publicada.
+  - A coluna "Dispensado" (\*) não entra em nenhuma fórmula de pontuação — serve só de marcação informativa. Um sócio dispensado só pontua nas datas em que está P ou AJ, igual qualquer outro sócio; A continua sem pontuar mesmo pra quem é dispensado. Texto do rodapé do site e da seção 2 deste README ajustados pra deixar isso explícito, depois de dúvida do Jefferson sobre a redação anterior ("pontuam pela mesma regra de todo mundo") parecer sugerir pontuação automática.
