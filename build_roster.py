@@ -9,6 +9,8 @@ d5-d8 = agosto (04/08, 11/08, 18/08, 25/08) — fechado e confirmado com o
         Jefferson em 18/09/2026, lido a partir da lista "Checada" (marca-texto).
 d9-d13 = setembro (01/09, 08/09, 15/09, 22/09, 29/09) — fechado e confirmado
         com o Jefferson em 14/12/2026, lido a partir da lista "Checada" (marca-texto).
+d14-d17 = outubro (06/10, 13/10, 20/10, 27/10) — fechado e confirmado com o
+        Jefferson em 15/12/2026, lido a partir da lista "Checada" (marca-texto).
 Códigos: P (presente), AJ (falta justificada, soma ponto), A (falta sem
 justificativa, 0 ponto), "-" (não constava na lista naquela data).
 """
@@ -21,64 +23,65 @@ DATE_LABELS = [
     "07/07/2026", "14/07/2026", "21/07/2026", "28/07/2026",
     "04/08/2026", "11/08/2026", "18/08/2026", "25/08/2026",
     "01/09/2026", "08/09/2026", "15/09/2026", "22/09/2026", "29/09/2026",
+    "06/10/2026", "13/10/2026", "20/10/2026", "27/10/2026",
 ]
 N_DATES = len(DATE_LABELS)
 
 # (Nº, Nome, Dispensado, d1, d2, d3, d4, d5, d6, d7, d8, Observações)
 rows = [
-    (1, "Adauto Alves Franco Junior", None, "A", "P", "P", "P", "P", "P", "P", "P", "P", "A", "P", "P", "P", None),
-    (2, "André Campana Correia Leite", None, "A", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", None),
-    (3, "Albertony Santos Assis", None, "P", "P", "A", "P", "P", "A", "P", "P", "P", "A", "P", "P", "P", "Nome grafado 'SSSIS - Tony' na 1a lista"),
-    (4, "Alpiniano Reis Oliveira Filho", None, "A", "P", "P", "P", "P", "P", "P", "P", "A", "A", "A", "P", "P", None),
-    (5, "André Fernandes Dórea", "*", "A", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", None),
-    (6, "Antônio Washington F. de Almeida", "*", "P", "P", "P", "P", "A", "A", "A", "P", "P", "P", "P", "P", "P", None),
-    (7, "Antônio José de Carvalho Monteiro", None, "P", "P", "A", "P", "P", "P", "P", "P", "A", "P", "P", "A", "AJ", "Nome com apelido '-Toni' na 1a lista"),
-    (8, "Alexandre Tarquínio Lara Medrado", None, "P", "A", "A", "P", "A", "A", "A", "A", "P", "P", "A", "A", "A", None),
-    (9, "Bruno de Nunes Silva", None, "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", None),
-    (10, "Carlos Olimpio Ferraz Ribeiro Junior", None, "A", "A", "A", "A", "A", "A", "A", "A", "A", "P", "A", "P", "A", None),
-    (11, "Claudiana de Souza Santos Carvalho", None, "A", "P", "A", "A", "A", "A", "P", "A", "P", "A", "P", "A", "A", None),
-    (12, "Cleber Chagas Gonçalves", None, "A", "P", "A", "A", "A", "A", "A", "P", "P", "A", "P", "A", "A", None),
-    (13, "Cristiano Almeida de Oliveira", None, "P", "P", "A", "A", "P", "A", "A", "A", "A", "A", "P", "A", "P", None),
-    (14, "Cristina Fernandes da Cruz Dórea", None, "P", "A", "P", "P", "A", "A", "A", "A", "A", "A", "A", "P", "A", None),
-    (15, "Dázio Brasileiro Filho", "*", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", None),
-    (16, "Deonilso Aparecido Bueno de Oliveira", "*", "A", "A", "A", "P", "A", "P", "P", "P", "A", "A", "P", "P", "P", None),
-    (17, "Dion Luciano Vital", None, "P", "A", "P", "P", "P", "P", "P", "P", "A", "A", "A", "P", "AJ", None),
-    (18, "Edivaldo Rodrigues Santana", None, "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", None),
-    (19, "Eliana Mattos de Amorim Bueno", None, "P", "AJ", "AJ", "P", "AJ", "P", "P", "P", "AJ", "AJ", "AJ", "P", "P", None),
-    (20, "Fernanda Bulcão Palmeira", None, "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", None),
-    (21, "Fernando Gassmann Figueiredo", None, "A", "P", "P", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", None),
-    (22, "Hugo da Cruz Dórea", "*", "P", "P", "P", "P", "P", "P", "P", "P", "AJ", "P", "P", "P", "P", None),
-    (23, "Ítalo Almeida de Moura", None, "P", "P", "P", "P", "P", "P", "P", "AJ", "P", "P", "P", "P", "P", None),
-    (24, "Jeidson Antônio Morais Marques", None, "A", "P", "P", "P", "P", "A", "A", "P", "P", "P", "A", "P", "A", None),
-    (25, "João Baptista Ferreira", "*", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", None),
-    (26, "João Barreto", "*", "A", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", None),
-    (27, "Jolival Alves Soares", None, "A", "P", "A", "P", "P", "P", "P", "P", "A", "A", "P", "P", "AJ", None),
-    (28, "José Adson Santos Rubem", None, "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", None),
-    (29, "José Carlos Oliveira Bispo", None, "A", "P", "A", "A", "A", "A", "A", "A", "A", "A", "A", "P", "A", None),
-    (30, "José Carlos Rodrigues", None, "P", "P", "P", "P", "P", "P", "P", "AJ", "P", "P", "P", "P", "P", None),
-    (31, "José de Anchieta Leite", "*", "P", "P", "P", "P", "P", "P", "P", "P", "A", "P", "P", "A", "P", None),
-    (32, "José Geraldo Lopes Siqueira", None, "P", "P", "P", "P", "P", "P", "A", "P", "A", "A", "A", "P", "A", None),
-    (33, "José Raimundo Pereira de Azevedo", "*", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "AJ", "P", None),
-    (34, "José Rosa Figueiredo Filho", "*", "A", "P", "A", "A", "P", "P", "P", "A", "A", "A", "A", "A", "P", None),
-    (35, "Luiz da Costa Neto", "*", "A", "A", "A", "P", "AJ", "AJ", "P", "A", "AJ", "P", "P", "P", "P", None),
-    (36, "Márcio Lara Medrado", None, "P", "P", "A", "P", "P", "A", "A", "P", "P", "P", "P", "P", "A", None),
-    (37, "Maria Clécia Vasconcelos", None, "A", "P", "A", "P", "AJ", "A", "A", "P", "P", "A", "A", "P", "AJ", "Grafada 'V. de M.F. Costa' na 1a lista - confirmado que e a mesma pessoa"),
-    (38, "Miguel Fernandes Dórea", "*", "A", "A", "A", "P", "P", "P", "A", "P", "A", "A", "P", "A", "P", None),
-    (39, "Moisés de Santana Silva", None, "P", "P", "A", "P", "P", "P", "P", "AJ", "P", "P", "P", "P", "P", None),
-    (40, "Nilson Coelho Lopes", "*", "A", "P", "A", "P", "A", "A", "A", "P", "A", "P", "A", "A", "A", None),
-    (41, "Paulo Barreto dos Santos", "*", "P", "P", "P", "AJ", "A", "A", "A", "A", "P", "A", "P", "AJ", "AJ", None),
-    (43, "Renato Ribeiro da Silva", None, "P", "P", "P", "P", "P", "P", "P", "A", "A", "P", "P", "P", "P", None),
-    (44, "Ricardo Gassmann Figueiredo", None, "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", None),
-    (46, "Ronald de Freitas Paixão", None, "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", None),
-    (47, "Roseli Rodrigues da Silva", None, "P", "P", "P", "P", "P", "AJ", "P", "A", "P", "P", "P", "P", "A", "Grafada 'de Jesus - Rose' na 1a lista"),
-    (48, "Ruy Sandes Leal", "*", "A", "P", "P", "P", "P", "P", "A", "P", "A", "A", "P", "P", "AJ", None),
-    (49, "Ruy Sandes Leal Junior", None, "P", "AJ", "AJ", "P", "A", "P", "P", "P", "A", "P", "P", "A", "A", None),
-    (50, "Waldécio dos Santos Vita", None, "P", "A", "A", "A", "P", "P", "A", "A", "A", "P", "A", "P", "A", None),
-    (51, "Vinícius Guedes Rios", None, "A", "P", "A", "P", "P", "P", "A", "P", "P", "P", "P", "A", "P", None),
-    (52, "Yolanda Nati Gassmann Figueiredo", None, "A", "P", "A", "A", "A", "AJ", "A", "A", "A", "A", "A", "A", "A", None),
+    (1, "Adauto Alves Franco Junior", None, "A", "P", "P", "P", "P", "P", "P", "P", "P", "A", "P", "P", "P", "P", "P", "P", "P", None),
+    (2, "André Campana Correia Leite", None, "A", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", None),
+    (3, "Albertony Santos Assis", None, "P", "P", "A", "P", "P", "A", "P", "P", "P", "A", "P", "P", "P", "A", "A", "P", "P", "Nome grafado 'SSSIS - Tony' na 1a lista"),
+    (4, "Alpiniano Reis Oliveira Filho", None, "A", "P", "P", "P", "P", "P", "P", "P", "A", "A", "A", "P", "P", "P", "P", "A", "P", None),
+    (5, "André Fernandes Dórea", "*", "A", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", None),
+    (6, "Antônio Washington F. de Almeida", "*", "P", "P", "P", "P", "A", "A", "A", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", None),
+    (7, "Antônio José de Carvalho Monteiro", None, "P", "P", "A", "P", "P", "P", "P", "P", "A", "P", "P", "A", "AJ", "AJ", "P", "P", "A", "Nome com apelido '-Toni' na 1a lista"),
+    (8, "Alexandre Tarquínio Lara Medrado", None, "P", "A", "A", "P", "A", "A", "A", "A", "P", "P", "A", "A", "A", "P", "A", "A", "A", None),
+    (9, "Bruno de Nunes Silva", None, "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", None),
+    (10, "Carlos Olimpio Ferraz Ribeiro Junior", None, "A", "A", "A", "A", "A", "A", "A", "A", "A", "P", "A", "P", "A", "A", "A", "A", "A", None),
+    (11, "Claudiana de Souza Santos Carvalho", None, "A", "P", "A", "A", "A", "A", "P", "A", "P", "A", "P", "A", "A", "A", "A", "A", "A", None),
+    (12, "Cleber Chagas Gonçalves", None, "A", "P", "A", "A", "A", "A", "A", "P", "P", "A", "P", "A", "A", "P", "A", "A", "A", None),
+    (13, "Cristiano Almeida de Oliveira", None, "P", "P", "A", "A", "P", "A", "A", "A", "A", "A", "P", "A", "P", "A", "A", "A", "A", None),
+    (14, "Cristina Fernandes da Cruz Dórea", None, "P", "A", "P", "P", "A", "A", "A", "A", "A", "A", "A", "P", "A", "A", "A", "A", "A", None),
+    (15, "Dázio Brasileiro Filho", "*", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "AJ", "P", None),
+    (16, "Deonilso Aparecido Bueno de Oliveira", "*", "A", "A", "A", "P", "A", "P", "P", "P", "A", "A", "P", "P", "P", "A", "A", "A", "A", None),
+    (17, "Dion Luciano Vital", None, "P", "A", "P", "P", "P", "P", "P", "P", "A", "A", "A", "P", "AJ", "P", "A", "A", "P", None),
+    (18, "Edivaldo Rodrigues Santana", None, "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", None),
+    (19, "Eliana Mattos de Amorim Bueno", None, "P", "AJ", "AJ", "P", "AJ", "P", "P", "P", "AJ", "AJ", "AJ", "P", "P", "P", "AJ", "P", "P", None),
+    (20, "Fernanda Bulcão Palmeira", None, "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "-", None),
+    (21, "Fernando Gassmann Figueiredo", None, "A", "P", "P", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", None),
+    (22, "Hugo da Cruz Dórea", "*", "P", "P", "P", "P", "P", "P", "P", "P", "AJ", "P", "P", "P", "P", "P", "P", "P", "P", None),
+    (23, "Ítalo Almeida de Moura", None, "P", "P", "P", "P", "P", "P", "P", "AJ", "P", "P", "P", "P", "P", "P", "P", "P", "P", None),
+    (24, "Jeidson Antônio Morais Marques", None, "A", "P", "P", "P", "P", "A", "A", "P", "P", "P", "A", "P", "A", "P", "P", "P", "P", None),
+    (25, "João Baptista Ferreira", "*", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", None),
+    (26, "João Barreto", "*", "A", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "A", "A", "P", None),
+    (27, "Jolival Alves Soares", None, "A", "P", "A", "P", "P", "P", "P", "P", "A", "A", "P", "P", "AJ", "P", "A", "P", "A", None),
+    (28, "José Adson Santos Rubem", None, "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "-", None),
+    (29, "José Carlos Oliveira Bispo", None, "A", "P", "A", "A", "A", "A", "A", "A", "A", "A", "A", "P", "A", "A", "A", "A", "A", None),
+    (30, "José Carlos Rodrigues", None, "P", "P", "P", "P", "P", "P", "P", "AJ", "P", "P", "P", "P", "P", "P", "P", "P", "P", None),
+    (31, "José de Anchieta Leite", "*", "P", "P", "P", "P", "P", "P", "P", "P", "A", "P", "P", "A", "P", "A", "A", "P", "A", None),
+    (32, "José Geraldo Lopes Siqueira", None, "P", "P", "P", "P", "P", "P", "A", "P", "A", "A", "A", "P", "A", "P", "P", "P", "P", None),
+    (33, "José Raimundo Pereira de Azevedo", "*", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "AJ", "P", "P", "P", "P", "P", None),
+    (34, "José Rosa Figueiredo Filho", "*", "A", "P", "A", "A", "P", "P", "P", "A", "A", "A", "A", "A", "P", "A", "A", "A", "A", None),
+    (35, "Luiz da Costa Neto", "*", "A", "A", "A", "P", "AJ", "AJ", "P", "A", "AJ", "P", "P", "P", "P", "A", "P", "P", "P", None),
+    (36, "Márcio Lara Medrado", None, "P", "P", "A", "P", "P", "A", "A", "P", "P", "P", "P", "P", "A", "P", "A", "A", "P", None),
+    (37, "Maria Clécia Vasconcelos", None, "A", "P", "A", "P", "AJ", "A", "A", "P", "P", "A", "A", "P", "AJ", "P", "A", "AJ", "P", "Grafada 'V. de M.F. Costa' na 1a lista - confirmado que e a mesma pessoa"),
+    (38, "Miguel Fernandes Dórea", "*", "A", "A", "A", "P", "P", "P", "A", "P", "A", "A", "P", "A", "P", "P", "A", "P", "P", None),
+    (39, "Moisés de Santana Silva", None, "P", "P", "A", "P", "P", "P", "P", "AJ", "P", "P", "P", "P", "P", "AJ", "P", "P", "AJ", None),
+    (40, "Nilson Coelho Lopes", "*", "A", "P", "A", "P", "A", "A", "A", "P", "A", "P", "A", "A", "A", "P", "A", "A", "A", None),
+    (41, "Paulo Barreto dos Santos", "*", "P", "P", "P", "AJ", "A", "A", "A", "A", "P", "A", "P", "AJ", "AJ", "P", "A", "P", "P", None),
+    (43, "Renato Ribeiro da Silva", None, "P", "P", "P", "P", "P", "P", "P", "A", "A", "P", "P", "P", "P", "P", "A", "A", "P", None),
+    (44, "Ricardo Gassmann Figueiredo", None, "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", None),
+    (46, "Ronald de Freitas Paixão", None, "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", None),
+    (47, "Roseli Rodrigues da Silva", None, "P", "P", "P", "P", "P", "AJ", "P", "A", "P", "P", "P", "P", "A", "P", "AJ", "AJ", "P", "Grafada 'de Jesus - Rose' na 1a lista"),
+    (48, "Ruy Sandes Leal", "*", "A", "P", "P", "P", "P", "P", "A", "P", "A", "A", "P", "P", "AJ", "P", "P", "P", "A", None),
+    (49, "Ruy Sandes Leal Junior", None, "P", "AJ", "AJ", "P", "A", "P", "P", "P", "A", "P", "P", "A", "A", "AJ", "P", "P", "A", None),
+    (50, "Waldécio dos Santos Vita", None, "P", "A", "A", "A", "P", "P", "A", "A", "A", "P", "A", "P", "A", "A", "A", "A", "A", None),
+    (51, "Vinícius Guedes Rios", None, "A", "P", "A", "P", "P", "P", "A", "P", "P", "P", "P", "A", "P", "A", "P", "P", "P", None),
+    (52, "Yolanda Nati Gassmann Figueiredo", None, "A", "P", "A", "A", "A", "AJ", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", None),
 ]
 
-assert all(len(r) == 17 for r in rows), "cada linha precisa ter 17 campos (Nº,Nome,Disp,13 datas,Obs)"
+assert all(len(r) == 21 for r in rows), "cada linha precisa ter 21 campos (Nº,Nome,Disp,17 datas,Obs)"
 assert len(rows) == 50, f"esperado 50 socios, veio {len(rows)}"
 
 wb = openpyxl.Workbook()
@@ -178,6 +181,15 @@ leg_rows = [
                     "marca-texto fraca/desbotada e corrigidos para presente após o Jefferson confirmar visualmente "
                     "na lista física. Padrão de erro de leitura em marca-texto fraco registrado: a lista física do "
                     "Jefferson é sempre a fonte da verdade final em caso de dúvida."),
+    ("15/12/2026", "Colunas de outubro (06/10, 13/10, 20/10, 27/10) adicionadas, fechadas e confirmadas com o "
+                    "Jefferson. A partir desta leitura, a renderização do PDF passou a mostrar o marca-texto como "
+                    "destaque de texto diretamente no conteúdo extraído, o que deixou a leitura bem mais confiável "
+                    "do que nas listas anteriores (ainda assim, 2 nomes passaram batido e foram corrigidos pelo "
+                    "Jefferson: Ítalo Almeida de Moura e Nilson Coelho Lopes em 06/10, José Geraldo Lopes Siqueira "
+                    "em 13/10). Fernanda Bulcão Palmeira e José Adson Santos Rubem saíram do quadro social a partir "
+                    "da lista de 27/10 (não constam mais impressas na lista) — por decisão do Jefferson, o "
+                    "histórico deles (julho a 20/10) foi mantido na planilha e no site, e as datas a partir de "
+                    "27/10 entram como \"-\" para os dois."),
 ]
 for row in leg_rows:
     leg.append(row)
